@@ -53,7 +53,7 @@ npx http-server . -p 8080
 
    ```js
    gallery: [
-     { src: './photos/gift-02.jpg', alt: '奶蛙与圣诞树的合影', caption: '平安夜 · 2024' },
+     { src: './photos/gift-02.jpg', alt: '招财静宝与圣诞树的合影', caption: '平安夜 · 2024' },
    ],
    ```
 
