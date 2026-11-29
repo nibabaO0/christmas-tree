@@ -478,6 +478,9 @@ function boot() {
     onActivate: handleActivate,
   });
 
+  // 预加载所有相框照片：空闲时后台下载，拆礼物时秒显
+  dialog.preload(gallery);
+
   env.resize(); env.start();
   tree.resize(); tree.start();
   gifts.mount();

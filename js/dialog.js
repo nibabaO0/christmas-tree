@@ -21,6 +21,8 @@ export function createDialog({
   let reduced = !!reduceMotion;
   let prevHtmlOverflow = '';
   let prevBodyOverflow = '';
+  /** 预加载成功的图片缓存：src → 已解码 Image，拆礼物时直接复用，秒显 */
+  const imageCache = new Map();
 
   function lockScroll() {
     prevHtmlOverflow = document.documentElement.style.overflow;
@@ -52,21 +54,18 @@ export function createDialog({
       return;
     }
 
+    // 命中预加载缓存：直接复用已解码图片，秒显
+    const cached = imageCache.get(photo.src);
+    if (cached && cached.complete && cached.naturalWidth) {
+      applyLoaded(cached);
+      return;
+    }
+
     const pre = new Image();
     pre.decoding = 'async';
     pre.onload = () => {
       if (token !== loadToken || !isOpen) return;
-      // 按图片真实宽高比调整相框，完整展示竖图/横图，不裁切主体
-      const media = image.parentElement;
-      if (media && pre.naturalWidth && pre.naturalHeight) {
-        const ratio = Math.max(0.5, Math.min(1.6, pre.naturalWidth / pre.naturalHeight));
-        media.style.aspectRatio = String(ratio);
-      }
-      image.src = photo.src;
-      image.alt = photo.alt || '';
-      image.classList.add('is-loaded');
-      skeleton.hidden = true;
-      fallback.hidden = true;
+      applyLoaded(pre);
     };
     pre.onerror = () => {
       if (token !== loadToken || !isOpen) return;
@@ -74,6 +73,19 @@ export function createDialog({
       fallback.hidden = false;
     };
     pre.src = photo.src;
+  }
+
+  function applyLoaded(pre) {
+    const media = image.parentElement;
+    if (media && pre.naturalWidth && pre.naturalHeight) {
+      const ratio = Math.max(0.5, Math.min(1.6, pre.naturalWidth / pre.naturalHeight));
+      media.style.aspectRatio = String(ratio);
+    }
+    image.src = pre.src;
+    image.alt = lastPhoto?.alt || '';
+    image.classList.add('is-loaded');
+    skeleton.hidden = true;
+    fallback.hidden = true;
   }
 
   function show(photo, trigger) {
@@ -199,8 +211,35 @@ export function createDialog({
 
   function setReduceMotion(value) { reduced = !!value; }
 
+  /**
+   * 预加载所有照片：页面初始化即开始后台下载，拆礼物时直接命中浏览器缓存，
+   * 相框秒显，消除「点击后才加载」的等待感。
+   * 用 Image + decode，失败静默（不影响后续按需加载）。
+   */
+  function preload(photos) {
+    if (!Array.isArray(photos)) return;
+    const list = photos.filter(p => p && p.src);
+    if (!list.length) return;
+    // 空闲时预载，避免抢占首屏关键资源
+    const run = () => {
+      list.forEach(p => {
+        if (imageCache.has(p.src)) return;
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => { imageCache.set(p.src, img); };
+        img.onerror = () => { /* 失败静默，点击时再按需加载 */ };
+        img.src = p.src;
+      });
+    };
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(run, { timeout: 2000 });
+    } else {
+      setTimeout(run, 300);
+    }
+  }
+
   return {
-    show, showScrimOnly, hide, setReduceMotion,
+    show, showScrimOnly, hide, setReduceMotion, preload,
     isOpen: () => isOpen,
   };
 }
