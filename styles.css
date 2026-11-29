@@ -162,7 +162,12 @@ button { -webkit-tap-highlight-color: transparent; }
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: url(./assets/splash-bg.png);
+  /* WebP 优先(体积小 91%)，老浏览器回退 PNG */
+  background-image: url(./assets/splash-bg.webp);
+  background-image: image-set(
+    url(./assets/splash-bg.webp) 1x,
+    url(./assets/splash-bg.png) 1x
+  );
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;

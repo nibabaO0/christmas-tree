@@ -15,12 +15,12 @@
 export const config = {
   /** ★ 换图唯一入口：所有相框图片都来自这个数组（按礼物索引循环分配） */
   gallery: [
-    { src: './photos/gift-01.jpg', alt: '花冠少女与绿意', caption: '第 1 份惊喜' },
-    { src: './photos/gift-02.jpg', alt: '红联前的花冠少女', caption: '第 2 份惊喜' },
-    { src: './photos/gift-03.jpg', alt: '砖墙木栏边的花冠少女', caption: '第 3 份惊喜' },
-    { src: './photos/gift-04.jpg', alt: '灯笼下的花冠少女', caption: '第 4 份惊喜' },
-    { src: './photos/gift-05.jpg', alt: '爱心许愿墙前的花冠少女', caption: '第 5 份惊喜' },
-    { src: './photos/gift-06.jpg', alt: '粉色绒帽的自拍', caption: '第 6 份惊喜' },
+    { src: './photos/gift-01.webp', alt: '花冠少女与绿意', caption: '第 1 份惊喜' },
+    { src: './photos/gift-02.webp', alt: '红联前的花冠少女', caption: '第 2 份惊喜' },
+    { src: './photos/gift-03.webp', alt: '砖墙木栏边的花冠少女', caption: '第 3 份惊喜' },
+    { src: './photos/gift-04.webp', alt: '灯笼下的花冠少女', caption: '第 4 份惊喜' },
+    { src: './photos/gift-05.webp', alt: '爱心许愿墙前的花冠少女', caption: '第 5 份惊喜' },
+    { src: './photos/gift-06.webp', alt: '粉色绒帽的自拍', caption: '第 6 份惊喜' },
   ],
 
   gift: {
