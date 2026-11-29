@@ -21,6 +21,7 @@ export const config = {
     { src: './photos/gift-04.webp', alt: '灯笼下的花冠少女', caption: '第 4 份惊喜' },
     { src: './photos/gift-05.webp', alt: '爱心许愿墙前的花冠少女', caption: '第 5 份惊喜' },
     { src: './photos/gift-06.webp', alt: '粉色绒帽的自拍', caption: '第 6 份惊喜' },
+    { src: './photos/gift-07.webp', alt: '手牵手坐在台阶上的合影', caption: '第 7 份惊喜' },
   ],
 
   gift: {
